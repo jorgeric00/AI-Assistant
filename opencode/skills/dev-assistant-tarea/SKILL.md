@@ -92,6 +92,10 @@ En cualquier otro caso, sigue el flujo de desarrollo (secciones 1 a 4). Si no es
 ## 3. Desarrollo: un ciclo por cada paso del plan
 
 8. Implementa el paso en la rama.
+   Todos los logs que escribas usan el logging **parametrizado con `{}`**: nunca concatenes ni formatees el texto
+   a mano (nada de `+`, `String.format` ni plantillas). Respeta el estilo de logging que ya tenga el código que tocas
+   (`LOG`, `trace()`...). Ejemplo:
+   `LOG.info("{}VENTANA REINICIO tagsNotificandose={} tagsEnLectura={}", trace(), carriedTags.size(), presences.size());`
 9. Escribe o ajusta los tests del paso.
    Si la tarea cambia una librería de la que depende otro repositorio de la tarea, enlázala con la versión
    SNAPSHOT que ya tiene la librería en su rama base (la de su `pom.xml` o `build.gradle`). Por ejemplo, si
