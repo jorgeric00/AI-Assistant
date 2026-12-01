@@ -7,6 +7,7 @@ import { api, queryKeys } from '../../api';
 import { secondaryButtonClass } from '../../components/fields';
 import { ActualizarJiraButton } from './ActualizarJira';
 import { SesionChat } from './SesionChat';
+import { VerDocumentosButton } from './VerDocumentos';
 import { HistoryCard, PlanCard } from './TareaDetallePage';
 
 const card = 'flex min-w-0 flex-col gap-3 rounded-lg border border-line bg-surface p-4';
@@ -63,7 +64,10 @@ function Header({ taskKey, task }: { taskKey: string; task: TaskDetail | null })
         )}
         {task?.summary ?? ''}
       </h1>
-      {task && <ActualizarJiraButton task={task} className={secondaryButtonClass} />}
+      <div className="flex flex-wrap items-center gap-2">
+        <VerDocumentosButton taskKey={taskKey} />
+        {task && <ActualizarJiraButton task={task} className={secondaryButtonClass} />}
+      </div>
     </header>
   );
 }

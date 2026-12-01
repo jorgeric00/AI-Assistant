@@ -8,7 +8,7 @@ import { Modal } from '../../components/Modal';
 import { secondaryButtonClass } from '../../components/fields';
 import { timeAgo } from '../../dates';
 
-/** Botón "Ver documentos": abre un visor con los .md y .txt de la carpeta de la tarea (solo lectura). */
+/** Botón "Ver documentos": abre un visor con los .md y .txt de la carpeta de la tarea (solo lectura). Mientras está abierto se relee cada 5 s, porque opencode los va escribiendo. */
 export function VerDocumentosButton({ taskKey }: { taskKey: string }) {
   const { t } = useTranslation('tasks');
   const [open, setOpen] = useState(false);
@@ -25,10 +25,10 @@ export function VerDocumentosButton({ taskKey }: { taskKey: string }) {
 
 function DocumentosModal({ taskKey, onClose }: { taskKey: string; onClose: () => void }) {
   const { t } = useTranslation(['tasks', 'common']);
-  const files = useQuery({ queryKey: queryKeys.taskFiles(taskKey), queryFn: () => api.listTaskFiles(taskKey) });
+  const files = useQuery({ queryKey: queryKeys.taskFiles(taskKey), queryFn: () => api.listTaskFiles(taskKey), refetchInterval: 5_000 });
   const [picked, setPicked] = useState<string | null>(null);
   const name = picked ?? files.data?.[0]?.name ?? null;
-  const doc = useQuery({ queryKey: queryKeys.taskFile(taskKey, name ?? ''), queryFn: () => api.getTaskFile(taskKey, name!), enabled: !!name, retry: false });
+  const doc = useQuery({ queryKey: queryKeys.taskFile(taskKey, name ?? ''), queryFn: () => api.getTaskFile(taskKey, name!), enabled: !!name, retry: false, refetchInterval: 5_000 });
 
   return (
     <Modal labelledBy="docs-titulo" onClose={onClose} width="max-w-[1000px]">
